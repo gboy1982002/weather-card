@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气小卡片</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            width: 320px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .location {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #636e72;
+            margin-bottom: 20px;
+        }
+
+        .temperature {
+            font-size: 4em;
+            font-weight: bold;
+            color: #0984e3;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .description {
+            font-size: 1.2em;
+            color: #636e72;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .detail-label {
+            font-size: 0.8em;
+            color: #636e72;
+        }
+
+        .weather-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-card">
+        <div class="location">北京</div>
+        <div class="date" id="current-date">2026年1月30日</div>
+        <div class="weather-icon">☀️</div>
+        <div class="temperature">22°C</div>
+        <div class="description">晴朗</div>
+        <div class="details">
+            <div class="detail-item">
+                <div class="detail-value">65%</div>
+                <div class="detail-label">湿度</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-value">12 km/h</div>
+                <div class="detail-label">风速</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-value">1013 hPa</div>
+                <div class="detail-label">气压</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 更新日期
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN', options);
+
+        // 模拟天气数据更新
+        function updateWeather() {
+            // 这里可以替换为真实的天气API调用
+            console.log('天气数据已更新');
+        }
+
+        // 页面加载时更新一次
+        updateWeather();
+    </script>
+</body>
+</html>

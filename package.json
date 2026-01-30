@@ -1,0 +1,23 @@
+{
+  "name": "weather-card",
+  "version": "0.0.1",
+  "description": "A simple and elegant weather display card",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "weather",
+    "card",
+    "ui",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Han Fei",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
